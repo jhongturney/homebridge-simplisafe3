@@ -20,7 +20,7 @@ try {
     const ffmpeg = requirePlugin('ffmpeg-for-homebridge');
     const requireFfmpeg = createRequire(requirePlugin.resolve('ffmpeg-for-homebridge'));
     const tar = requireFfmpeg.resolve('tar');
-    assert.ok(tar.startsWith(path.join(temporary, 'node_modules') + path.sep));
+    assert.ok(tar.startsWith(fs.realpathSync(path.join(temporary, 'node_modules')) + path.sep));
     const resolvedTarVersion = requireFfmpeg('tar/package.json').version;
     assert.equal(resolvedTarVersion, metadata.overrides['ffmpeg-for-homebridge'].tar);
     if (process.platform === 'linux') {
