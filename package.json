@@ -18,7 +18,7 @@
     "@livekit/protocol": "1.56.0",
     "axios": "1.22.0",
     "axios-retry": "4.5.0",
-    "ffmpeg-for-homebridge": "2.2.2",
+    "ffmpeg-for-homebridge": "https://codeload.github.com/homebridge/ffmpeg-for-homebridge/tar.gz/9cb3467b23a7193ba5649ca0de3fde2217abc67c",
     "is-docker": "4.0.0",
     "proper-lockfile": "4.1.2",
     "werift": "0.29.3",
