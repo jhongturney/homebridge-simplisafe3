@@ -1,6 +1,6 @@
 {
   "name": "homebridge-simplisafe3",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "description": "A complete Homebridge plugin for the SimpliSafe 3 security system",
   "author": "Niccolò Zapponi, shamoon",
   "funding": {
@@ -81,6 +81,9 @@
   },
   "overrides": {
     "json-schema": ">=0.4.0",
+    "ffmpeg-for-homebridge": {
+      "tar": "8.1.8"
+    },
     "cacache": {
       "glob": "^14.0.6"
     }
