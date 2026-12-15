@@ -133,7 +133,7 @@ test('actual camera prepare logging redacts HomeKit keys without altering the re
     assertSafe(calls);
     assert.equal(calls[0].args[1].video.srtp_key, '[REDACTED]');
     assert.equal(response.video.srtp_key, key);
-    assert.equal(delegate.pendingSessions['fixture-session'].video_srtp.length, key.length * 2);
+    assert.equal(delegate.pendingSessions.fixture.video_srtp.length, key.length * 2);
 });
 
 test('scheduled OAuth failures reach the real logger with status but without stored secrets', async t => {

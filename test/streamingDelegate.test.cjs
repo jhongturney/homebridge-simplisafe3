@@ -139,14 +139,14 @@ test('stop before stream start releases the prepared room immediately', async t 
     let closed = 0;
     const timer = setTimeout(() => assert.fail('abandoned prepare timer fired'), 20000);
     t.after(() => clearTimeout(timer));
-    delegate.pendingSessions['uuid:fixture'] = {
+    delegate.pendingSessions.fixture = {
         prepareTimeoutID: timer, liveKitSource: { close: () => { closed++; } },
     };
     let callbacks = 0;
     await delegate.handleStreamRequest({ sessionID: 'fixture', type: 'stop' }, () => { callbacks++; });
     assert.equal(closed, 1);
     assert.equal(callbacks, 1);
-    assert.equal(delegate.pendingSessions['uuid:fixture'], undefined);
+    assert.equal(delegate.pendingSessions.fixture, undefined);
     assert.equal(timer._destroyed, true);
 });
 
@@ -172,7 +172,7 @@ test('prepareStream records pending session details for audio and video', () => 
     });
 
     const [, response] = callbackArgs;
-    const session = delegate.pendingSessions['uuid:session-1'];
+    const session = delegate.pendingSessions['session-1'];
 
     assert.equal(response.video.port, 5010);
     assert.equal(response.audio.port, 5011);
