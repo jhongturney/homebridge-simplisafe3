@@ -1,6 +1,6 @@
 {
   "name": "homebridge-simplisafe3",
-  "version": "2.0.3",
+  "version": "2.0.4",
   "description": "A complete Homebridge plugin for the SimpliSafe 3 security system",
   "author": "Niccolò Zapponi, shamoon",
   "funding": {
@@ -21,6 +21,7 @@
     "ffmpeg-for-homebridge": "https://codeload.github.com/homebridge/ffmpeg-for-homebridge/tar.gz/9cb3467b23a7193ba5649ca0de3fde2217abc67c",
     "is-docker": "4.0.0",
     "proper-lockfile": "4.1.2",
+    "tar": "8.1.8",
     "werift": "0.29.3",
     "ws": "8.23.1"
   },

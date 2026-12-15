@@ -52,6 +52,10 @@ const privacyShutterImageInBytes = fs.readFileSync(privacyShutterImage);
 const unsupportedCameraImage = path.resolve(__dirname, '..', 'images', 'unsupportedcamera_snapshot.png');
 const unsupportedCameraImageInBytes = fs.readFileSync(unsupportedCameraImage);
 
+function streamSessionIdentifier(sessionId, uuid) {
+    return typeof sessionId === 'string' ? sessionId.toLowerCase() : uuid.unparse(sessionId);
+}
+
 class StreamingDelegate {
     constructor(ss3Camera) {
         this.ss3Camera = ss3Camera;
@@ -277,7 +281,7 @@ class StreamingDelegate {
             type: 'v4'
         };
 
-        let sessionIdentifier = this.api.hap.uuid.unparse(sessionID);
+        let sessionIdentifier = streamSessionIdentifier(sessionID, this.api.hap.uuid);
 
         // Join now, the handshake takes several seconds which is too slow to run inside handleStreamRequest
         if (this.ss3Camera.getStreamProvider() === 'livekit') {
@@ -319,7 +323,7 @@ class StreamingDelegate {
         if (this.ss3Camera.debug) this.log('handleStreamRequest with request:', request);
 
         if (this.ss3Camera.getStreamProvider() === 'livekit' && request.type == 'start') {
-            let sessionIdentifier = this.api.hap.uuid.unparse(request.sessionID);
+            let sessionIdentifier = streamSessionIdentifier(request.sessionID, this.api.hap.uuid);
             let sessionInfo = this.pendingSessions[sessionIdentifier];
             delete this.pendingSessions[sessionIdentifier];
 
@@ -342,7 +346,7 @@ class StreamingDelegate {
         let sessionId = request.sessionID;
         if (!sessionId) { callback(new Error('Missing camera session ID')); return; }
         if (sessionId) {
-            let sessionIdentifier = this.api.hap.uuid.unparse(sessionId);
+            let sessionIdentifier = streamSessionIdentifier(sessionId, this.api.hap.uuid);
 
             if (request.type == 'start') {
 
@@ -563,7 +567,7 @@ class StreamingDelegate {
                             if (this.ongoingSessions[sessionIdentifier] === cmd) delete this.ongoingSessions[sessionIdentifier];
                             finish(new Error(`FFmpeg exited before streaming started (code ${code})`));
                             if (started && !stopping && !this.signal.aborted && ![null, 0, 255].includes(code)) {
-                                try { this.controller.forceStopStreamingSession(sessionId); } catch (err) { /* already gone */ }
+                                try { this.controller.forceStopStreamingSession(sessionIdentifier); } catch (err) { /* already gone */ }
                             }
                         });
 
@@ -929,7 +933,7 @@ class StreamingDelegate {
             this.log.error(`LiveKit session for '${this.ss3Camera.name}' ended: ${reason}`);
             this.stopLiveKitStream(sessionIdentifier);
             try {
-                this.controller.forceStopStreamingSession(request.sessionID);
+                this.controller.forceStopStreamingSession(sessionIdentifier);
             } catch (e) { /* session may already be gone */ }
         };
 
@@ -947,7 +951,7 @@ class StreamingDelegate {
                 this.log.error(`LiveKit stream failed for '${this.ss3Camera.name}':`, err.message);
                 this.stopLiveKitStream(sessionIdentifier);
                 try {
-                    this.controller.forceStopStreamingSession(request.sessionID);
+                    this.controller.forceStopStreamingSession(sessionIdentifier);
                 } catch (e) { /* session may already be gone */ }
             });
     }
