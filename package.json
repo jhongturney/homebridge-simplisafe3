@@ -22,7 +22,7 @@
     "is-docker": "4.0.0",
     "proper-lockfile": "4.1.2",
     "tar": "8.1.8",
-    "werift": "0.29.3",
+    "werift": "0.29.4",
     "ws": "8.23.1"
   },
   "devDependencies": {
