@@ -16,7 +16,7 @@
   "dependencies": {
     "@homebridge/plugin-ui-utils": "2.3.1",
     "@livekit/protocol": "1.56.0",
-    "axios": "1.22.0",
+    "axios": "1.23.0",
     "axios-retry": "4.5.0",
     "ffmpeg-for-homebridge": "https://codeload.github.com/homebridge/ffmpeg-for-homebridge/tar.gz/9cb3467b23a7193ba5649ca0de3fde2217abc67c",
     "is-docker": "4.0.0",
